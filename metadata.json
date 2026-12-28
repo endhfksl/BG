@@ -1,0 +1,6 @@
+{
+  "name": "다정 빌라 안내서",
+  "description": "서울 은평구의 따스한 3층 신축 공동주택, 다정 빌라의 세계관·입주민·도면도를 제3자 시점으로 안내하는 인터랙티브 소개 사이트입니다.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

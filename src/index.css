@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif-kr: "Gowun Batang", "Noto Serif KR", Georgia, serif;
+  --font-sans-kr: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-display-num: "Playfair Display", "Gowun Batang", Georgia, serif;
+  --font-pen: "Nanum Pen Script", cursive;
+
+  --color-canvas: #faf8f6;
+  --color-surface: #ffffff;
+  --color-surface-soft: #f5f0ec;
+  --color-ink: #221e20;
+  --color-ink-muted: #665d61;
+  --color-accent: #d94f5e;
+  --color-accent-hover: #c03f4d;
+  --color-accent-soft: #fdf0f1;
+  --color-hairline: #e8e1dc;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans-kr);
+    scroll-behavior: smooth;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+}
+
+.font-serif-kr {
+  font-family: var(--font-serif-kr);
+}
+
+.font-display-num {
+  font-family: var(--font-display-num);
+}
+
+.font-pen {
+  font-family: var(--font-pen);
+}
+
+/* Blueprint subtle architectural paper grid */
+.blueprint-grid {
+  background-color: #fbfaf8;
+  background-image:
+    linear-gradient(to right, rgba(217, 79, 94, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(217, 79, 94, 0.055) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Natural ink signature stroke drawing animation */
+@keyframes signatureDraw {
+  from {
+    stroke-dashoffset: 480;
+    opacity: 0.4;
+  }
+  15% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes signatureTextReveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.2;
+  }
+  to {
+    clip-path: inset(0 0% 0 0);
+    opacity: 1;
+  }
+}
+
+@keyframes stampPress {
+  0% {
+    transform: scale(2.1) rotate(-18deg);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(0.94) rotate(-8deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(-10deg);
+    opacity: 0.92;
+  }
+}
+
+@keyframes bubbleEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-signature-draw {
+  stroke-dasharray: 480;
+  stroke-dashoffset: 480;
+  animation: signatureDraw 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-signature-text {
+  animation: signatureTextReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-stamp-press {
+  animation: stampPress 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.72s both;
+}
+
+.animate-bubble-enter {
+  animation: bubbleEnter 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.22s ease-out forwards;
+}
+
+/* Subtle paper surface grain for the lease contract */
+.contract-paper {
+  background-color: #fffdfa;
+  background-image:
+    radial-gradient(rgba(130, 108, 95, 0.04) 1px, transparent 0);
+  background-size: 16px 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-signature-draw,
+  .animate-signature-text,
+  .animate-stamp-press,
+  .animate-bubble-enter,
+  .animate-fade-in {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+  }
+}
